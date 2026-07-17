@@ -135,7 +135,7 @@ Any other MCP-compatible client (Cursor, Windsurf, custom agents built on the [M
 Once connected, you can ask your assistant things like:
 
 - "Show me all customers created in the last 30 days"
-- "Create a customer named John Doe with address 123 Main St, Austin TX"
+- "Set up a new account for Maria Alvarez at 918 Sycamore Court, Round Rock TX, and tag her as a referral from Dave"
 - "Schedule a job for that customer next Tuesday at 9am and dispatch it to Mike"
 - "Add a line item for a quarterly pest treatment at $89"
 - "List every unpaid invoice for this customer"
