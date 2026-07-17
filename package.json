@@ -1,0 +1,42 @@
+{
+  "name": "@backcrew/housecall-pro-mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for the Housecall Pro API, built by BackCrew.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "backcrew-housecall-pro-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "housecall-pro",
+    "field-service-management",
+    "crm",
+    "pest-control",
+    "backcrew"
+  ],
+  "author": "BackCrew",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
