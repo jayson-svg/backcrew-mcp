@@ -184,7 +184,7 @@ This repo is free, open source, and meant to be genuinely useful on its own — 
 
 It's also a demo of the kind of work **BackCrew** does: we build integrations, automations, and AI tooling for pest control and field service businesses. If you'd rather not stand this up and maintain it yourself — or you want it extended (custom tools, a hosted version, wired into your own internal systems, another CRM entirely) — that's a done-for-you engagement we take on.
 
-**Want this done for you?** Reach out: **[hello@backcrew.io](mailto:hello@backcrew.io)** *(placeholder — update with your real contact)*
+**Want this done for you?** Reach out: **[jayson@backcrew.co](mailto:jayson@backcrew.co)**
 
 No pressure either way — the code above works standalone.
 
