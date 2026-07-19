@@ -41,7 +41,11 @@ registerWebhookTools(server, client);
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("BackCrew Housecall Pro MCP server running on stdio");
+  const mode = process.env.HCP_MCP_MODE ?? "read_only";
+  const profile = process.env.HCP_MCP_PROFILE ?? "readonly-owner";
+  console.error(
+    `BackCrew Housecall Pro MCP server running on stdio (HCP_MCP_MODE=${mode}, HCP_MCP_PROFILE=${profile})`,
+  );
 }
 
 main().catch((error) => {

@@ -8,6 +8,7 @@ export function registerCompanyTools(server: McpServer, client: HousecallProClie
     server,
     "get_company",
     "Get the connected company's business info and settings. Maps to GET /company.",
+    "readonly-owner",
     {},
     async () => client.get("/company"),
   );
@@ -16,6 +17,7 @@ export function registerCompanyTools(server: McpServer, client: HousecallProClie
     server,
     "get_schedule",
     "Get technician schedules and availability for a date range. Maps to GET /schedule.",
+    "readonly-owner",
     {
       start_date: z.string().describe("ISO 8601 date"),
       end_date: z.string().describe("ISO 8601 date"),
@@ -28,6 +30,7 @@ export function registerCompanyTools(server: McpServer, client: HousecallProClie
     server,
     "list_events",
     "List calendar events and scheduling conflicts. Maps to GET /events.",
+    "readonly-owner",
     {
       start_date: z.string().optional().describe("ISO 8601 date"),
       end_date: z.string().optional().describe("ISO 8601 date"),

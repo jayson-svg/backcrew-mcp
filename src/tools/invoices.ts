@@ -8,6 +8,7 @@ export function registerInvoiceTools(server: McpServer, client: HousecallProClie
     server,
     "list_invoices",
     "List invoices with optional filters for customer and payment status. Maps to GET /invoices.",
+    "readonly-owner",
     {
       customer_id: z.string().optional(),
       status: z.string().optional().describe("e.g. draft, sent, paid, void"),
@@ -23,6 +24,7 @@ export function registerInvoiceTools(server: McpServer, client: HousecallProClie
     server,
     "get_invoice",
     "Get full details for a single invoice, including line items. Maps to GET /invoices/{id}.",
+    "readonly-owner",
     { invoice_id: z.string() },
     async ({ invoice_id }) => client.get(`/invoices/${invoice_id}`),
   );
@@ -31,6 +33,7 @@ export function registerInvoiceTools(server: McpServer, client: HousecallProClie
     server,
     "list_job_invoices",
     "List the invoices generated for a specific job. Maps to GET /jobs/{job_id}/invoices.",
+    "readonly-owner",
     { job_id: z.string() },
     async ({ job_id }) => client.get(`/jobs/${job_id}/invoices`),
   );
@@ -39,6 +42,7 @@ export function registerInvoiceTools(server: McpServer, client: HousecallProClie
     server,
     "create_job_invoice",
     "Generate a new invoice from a job's line items. Maps to POST /jobs/{job_id}/invoices.",
+    "office-ops",
     {
       job_id: z.string(),
       due_date: z.string().optional().describe("ISO 8601 date"),
@@ -52,6 +56,7 @@ export function registerInvoiceTools(server: McpServer, client: HousecallProClie
     server,
     "send_invoice",
     "Email or text an invoice to the customer. Maps to POST /invoices/{id}/send.",
+    "office-ops",
     {
       invoice_id: z.string(),
       message: z.string().optional(),
@@ -64,6 +69,7 @@ export function registerInvoiceTools(server: McpServer, client: HousecallProClie
     server,
     "void_invoice",
     "Void an invoice. Maps to PUT /invoices/{id}/void.",
+    "admin",
     { invoice_id: z.string(), reason: z.string().optional() },
     async ({ invoice_id, reason }) => client.put(`/invoices/${invoice_id}/void`, { reason }),
   );

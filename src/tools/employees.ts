@@ -8,6 +8,7 @@ export function registerEmployeeTools(server: McpServer, client: HousecallProCli
     server,
     "list_employees",
     "List employees (field techs and office admins), with optional filters. Maps to GET /employees.",
+    "readonly-owner",
     {
       q: z.string().optional().describe("Search by name, email, or phone"),
       is_active: z.boolean().optional(),
@@ -25,6 +26,7 @@ export function registerEmployeeTools(server: McpServer, client: HousecallProCli
     server,
     "get_employee",
     "Get full profile details for a single employee. Maps to GET /employees/{id}.",
+    "readonly-owner",
     { employee_id: z.string() },
     async ({ employee_id }) => client.get(`/employees/${employee_id}`),
   );

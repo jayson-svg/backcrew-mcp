@@ -8,6 +8,7 @@ export function registerEstimateTools(server: McpServer, client: HousecallProCli
     server,
     "list_estimates",
     "List estimates with optional filters for customer, employee, status and date range. Maps to GET /estimates.",
+    "readonly-owner",
     {
       customer_id: z.string().optional(),
       employee_id: z.string().optional(),
@@ -24,6 +25,7 @@ export function registerEstimateTools(server: McpServer, client: HousecallProCli
     server,
     "get_estimate",
     "Get full details for a single estimate, including its options. Maps to GET /estimates/{id}.",
+    "readonly-owner",
     { estimate_id: z.string() },
     async ({ estimate_id }) => client.get(`/estimates/${estimate_id}`),
   );
@@ -32,6 +34,7 @@ export function registerEstimateTools(server: McpServer, client: HousecallProCli
     server,
     "create_estimate",
     "Create a new estimate for a customer. Maps to POST /estimates.",
+    "office-ops",
     {
       customer_id: z.string(),
       address_id: z.string().optional(),
@@ -48,6 +51,7 @@ export function registerEstimateTools(server: McpServer, client: HousecallProCli
     server,
     "create_estimate_option_note",
     "Add an internal note to a specific estimate option. Maps to POST /estimates/{id}/options/{option_id}/notes.",
+    "office-ops",
     { estimate_id: z.string(), option_id: z.string(), note: z.string() },
     async ({ estimate_id, option_id, note }) =>
       client.post(`/estimates/${estimate_id}/options/${option_id}/notes`, { note }),
@@ -57,6 +61,7 @@ export function registerEstimateTools(server: McpServer, client: HousecallProCli
     server,
     "delete_estimate_option_note",
     "Delete a note from an estimate option. Maps to DELETE /estimates/{id}/options/{option_id}/notes/{note_id}.",
+    "admin",
     { estimate_id: z.string(), option_id: z.string(), note_id: z.string() },
     async ({ estimate_id, option_id, note_id }) =>
       client.delete(`/estimates/${estimate_id}/options/${option_id}/notes/${note_id}`),

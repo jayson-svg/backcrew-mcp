@@ -8,6 +8,7 @@ export function registerAppointmentTools(server: McpServer, client: HousecallPro
     server,
     "list_job_appointments",
     "List appointments for a job, or across the account with filters. Maps to GET /jobs/{job_id}/appointments.",
+    "readonly-owner",
     { job_id: z.string() },
     async ({ job_id }) => client.get(`/jobs/${job_id}/appointments`),
   );
@@ -16,6 +17,7 @@ export function registerAppointmentTools(server: McpServer, client: HousecallPro
     server,
     "get_appointment",
     "Get details for a single appointment. Maps to GET /jobs/{job_id}/appointments/{appointment_id}.",
+    "readonly-owner",
     { job_id: z.string(), appointment_id: z.string() },
     async ({ job_id, appointment_id }) =>
       client.get(`/jobs/${job_id}/appointments/${appointment_id}`),
@@ -25,6 +27,7 @@ export function registerAppointmentTools(server: McpServer, client: HousecallPro
     server,
     "create_appointment",
     "Create a new appointment on a job. Maps to POST /jobs/{job_id}/appointments.",
+    "office-ops",
     {
       job_id: z.string(),
       start_time: z.string().describe("ISO 8601 timestamp"),
@@ -39,6 +42,7 @@ export function registerAppointmentTools(server: McpServer, client: HousecallPro
     server,
     "reschedule_appointment",
     "Move an appointment to a new time window. Maps to PUT /jobs/{job_id}/appointments/{appointment_id}.",
+    "office-ops",
     {
       job_id: z.string(),
       appointment_id: z.string(),
@@ -54,6 +58,7 @@ export function registerAppointmentTools(server: McpServer, client: HousecallPro
     server,
     "delete_appointment",
     "Cancel/remove an appointment from a job. Maps to DELETE /jobs/{job_id}/appointments/{appointment_id}.",
+    "admin",
     { job_id: z.string(), appointment_id: z.string() },
     async ({ job_id, appointment_id }) =>
       client.delete(`/jobs/${job_id}/appointments/${appointment_id}`),
@@ -64,6 +69,7 @@ export function registerAppointmentTools(server: McpServer, client: HousecallPro
     server,
     "set_appointment_confirmation",
     "Confirm or unconfirm an appointment with the customer. Maps to PUT /jobs/{job_id}/appointments/{appointment_id}/{action}.",
+    "office-ops",
     {
       job_id: z.string(),
       appointment_id: z.string(),

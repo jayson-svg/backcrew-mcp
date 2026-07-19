@@ -8,6 +8,7 @@ export function registerCustomerTools(server: McpServer, client: HousecallProCli
     server,
     "list_customers",
     "List customers, with optional search, sorting and pagination. Maps to GET /customers.",
+    "readonly-owner",
     {
       q: z.string().optional().describe("Search by name, email, mobile number, or address"),
       page: z.number().int().min(1).optional(),
@@ -26,6 +27,7 @@ export function registerCustomerTools(server: McpServer, client: HousecallProCli
     server,
     "get_customer",
     "Get a single customer by ID. Maps to GET /customers/{id}.",
+    "readonly-owner",
     { customer_id: z.string() },
     async ({ customer_id }) => client.get(`/customers/${customer_id}`),
   );
@@ -34,6 +36,7 @@ export function registerCustomerTools(server: McpServer, client: HousecallProCli
     server,
     "create_customer",
     "Create a new customer. Maps to POST /customers.",
+    "office-ops",
     {
       first_name: z.string().optional(),
       last_name: z.string().optional(),
@@ -67,6 +70,7 @@ export function registerCustomerTools(server: McpServer, client: HousecallProCli
     server,
     "update_customer",
     "Update an existing customer. Maps to PUT /customers/{id}.",
+    "office-ops",
     {
       customer_id: z.string(),
       first_name: z.string().optional(),
@@ -88,6 +92,7 @@ export function registerCustomerTools(server: McpServer, client: HousecallProCli
     server,
     "list_customer_addresses",
     "List all service addresses for a customer. Maps to GET /customers/{id}/addresses.",
+    "readonly-owner",
     { customer_id: z.string() },
     async ({ customer_id }) => client.get(`/customers/${customer_id}/addresses`),
   );
@@ -96,6 +101,7 @@ export function registerCustomerTools(server: McpServer, client: HousecallProCli
     server,
     "create_customer_address",
     "Add a new service address to a customer. Maps to POST /customers/{id}/addresses.",
+    "office-ops",
     {
       customer_id: z.string(),
       street: z.string(),
@@ -112,6 +118,7 @@ export function registerCustomerTools(server: McpServer, client: HousecallProCli
     server,
     "get_customer_address",
     "Get a single address for a customer. Maps to GET /customers/{customer_id}/addresses/{address_id}.",
+    "readonly-owner",
     { customer_id: z.string(), address_id: z.string() },
     async ({ customer_id, address_id }) =>
       client.get(`/customers/${customer_id}/addresses/${address_id}`),

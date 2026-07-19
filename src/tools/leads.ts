@@ -8,6 +8,7 @@ export function registerLeadTools(server: McpServer, client: HousecallProClient)
     server,
     "list_leads",
     "List prospective-work leads with optional filters. Maps to GET /leads.",
+    "readonly-owner",
     {
       customer_id: z.string().optional(),
       lead_source_id: z.string().optional(),
@@ -22,6 +23,7 @@ export function registerLeadTools(server: McpServer, client: HousecallProClient)
     server,
     "get_lead",
     "Get full details for a single lead. Maps to GET /leads/{id}.",
+    "readonly-owner",
     { lead_id: z.string() },
     async ({ lead_id }) => client.get(`/leads/${lead_id}`),
   );
@@ -30,6 +32,7 @@ export function registerLeadTools(server: McpServer, client: HousecallProClient)
     server,
     "create_lead",
     "Create a lead for a customer (the customer must already exist or be created first). Maps to POST /leads.",
+    "office-ops",
     {
       customer_id: z.string(),
       address_id: z.string().optional(),
@@ -43,6 +46,7 @@ export function registerLeadTools(server: McpServer, client: HousecallProClient)
     server,
     "update_lead",
     "Update a lead's status or details. Maps to PUT /leads/{id}.",
+    "office-ops",
     {
       lead_id: z.string(),
       status: z.string().optional(),
@@ -55,6 +59,7 @@ export function registerLeadTools(server: McpServer, client: HousecallProClient)
     server,
     "add_lead_note",
     "Add a note to a lead. Maps to POST /leads/{id}/notes.",
+    "office-ops",
     { lead_id: z.string(), note: z.string() },
     async ({ lead_id, note }) => client.post(`/leads/${lead_id}/notes`, { note }),
   );
@@ -63,6 +68,7 @@ export function registerLeadTools(server: McpServer, client: HousecallProClient)
     server,
     "delete_lead_note",
     "Delete a note from a lead. Maps to DELETE /leads/{id}/notes/{note_id}.",
+    "admin",
     { lead_id: z.string(), note_id: z.string() },
     async ({ lead_id, note_id }) => client.delete(`/leads/${lead_id}/notes/${note_id}`),
   );
@@ -71,6 +77,7 @@ export function registerLeadTools(server: McpServer, client: HousecallProClient)
     server,
     "list_lead_sources",
     "List the configured lead sources (e.g. Google Ads, Referral, Door Hanger). Maps to GET /lead_sources.",
+    "readonly-owner",
     {},
     async () => client.get("/lead_sources"),
   );

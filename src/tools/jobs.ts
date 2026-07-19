@@ -8,6 +8,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "list_jobs",
     "List jobs with optional filters for customer, employee, status and date range. Maps to GET /jobs.",
+    "readonly-owner",
     {
       customer_id: z.string().optional(),
       employee_id: z.string().optional(),
@@ -31,6 +32,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "get_job",
     "Get full details for a single job, including line items and schedule. Maps to GET /jobs/{id}.",
+    "readonly-owner",
     { job_id: z.string() },
     async ({ job_id }) => client.get(`/jobs/${job_id}`),
   );
@@ -39,6 +41,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "create_job",
     "Create a new job for a customer. Maps to POST /jobs.",
+    "office-ops",
     {
       customer_id: z.string(),
       address_id: z.string().optional(),
@@ -59,6 +62,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "add_job_attachment_link",
     "Attach a file to a job by URL/base64 payload metadata. Maps to POST /jobs/{id}/attachments.",
+    "office-ops",
     {
       job_id: z.string(),
       name: z.string(),
@@ -73,6 +77,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "list_job_line_items",
     "List all line items on a job. Maps to GET /jobs/{id}/line_items.",
+    "readonly-owner",
     { job_id: z.string() },
     async ({ job_id }) => client.get(`/jobs/${job_id}/line_items`),
   );
@@ -81,6 +86,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "add_job_line_item",
     "Add a single line item to a job. Maps to POST /jobs/{id}/line_items.",
+    "office-ops",
     {
       job_id: z.string(),
       name: z.string(),
@@ -98,6 +104,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "bulk_update_job_line_items",
     "Replace/update multiple line items on a job in one call. Maps to PUT /jobs/{id}/line_items.",
+    "office-ops",
     {
       job_id: z.string(),
       line_items: z
@@ -112,6 +119,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "update_job_line_item",
     "Update a single existing line item on a job. Maps to PUT /jobs/{id}/line_items/{line_item_id}.",
+    "office-ops",
     {
       job_id: z.string(),
       line_item_id: z.string(),
@@ -131,6 +139,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "delete_job_line_item",
     "Delete a single line item from a job. Maps to DELETE /jobs/{id}/line_items/{line_item_id}.",
+    "admin",
     { job_id: z.string(), line_item_id: z.string() },
     async ({ job_id, line_item_id }) =>
       client.delete(`/jobs/${job_id}/line_items/${line_item_id}`),
@@ -140,6 +149,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "update_job_schedule",
     "Set or move a job's scheduled start/end and assigned employees. Maps to PUT /jobs/{id}/schedule.",
+    "office-ops",
     {
       job_id: z.string(),
       scheduled_start: z.string().describe("ISO 8601 timestamp"),
@@ -154,6 +164,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "delete_job_schedule",
     "Remove the schedule from a job, returning it to needs_scheduling. Maps to DELETE /jobs/{id}/schedule.",
+    "admin",
     { job_id: z.string() },
     async ({ job_id }) => client.delete(`/jobs/${job_id}/schedule`),
   );
@@ -162,6 +173,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "dispatch_job_to_employees",
     "Dispatch a scheduled job to one or more employees. Maps to PUT /jobs/{id}/dispatch.",
+    "office-ops",
     { job_id: z.string(), employee_ids: z.array(z.string()) },
     async ({ job_id, employee_ids }) => client.put(`/jobs/${job_id}/dispatch`, { employee_ids }),
   );
@@ -170,6 +182,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "list_job_input_materials",
     "List materials consumed on a job. Maps to GET /jobs/{id}/input_materials.",
+    "readonly-owner",
     { job_id: z.string() },
     async ({ job_id }) => client.get(`/jobs/${job_id}/input_materials`),
   );
@@ -178,6 +191,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "bulk_update_job_input_materials",
     "Update the materials consumed on a job in one call. Maps to PUT /jobs/{id}/input_materials.",
+    "office-ops",
     {
       job_id: z.string(),
       input_materials: z.array(z.record(z.string(), z.unknown())),
@@ -190,6 +204,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "add_job_tag",
     "Apply an existing tag to a job. Maps to POST /jobs/{id}/tags.",
+    "office-ops",
     { job_id: z.string(), tag: z.string() },
     async ({ job_id, tag }) => client.post(`/jobs/${job_id}/tags`, { tag }),
   );
@@ -198,6 +213,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "remove_job_tag",
     "Remove a tag from a job. Maps to DELETE /jobs/{id}/tags/{tag}.",
+    "admin",
     { job_id: z.string(), tag: z.string() },
     async ({ job_id, tag }) => client.delete(`/jobs/${job_id}/tags/${encodeURIComponent(tag)}`),
   );
@@ -206,6 +222,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "add_job_note",
     "Add an internal or customer-visible note to a job. Maps to POST /jobs/{id}/notes.",
+    "office-ops",
     {
       job_id: z.string(),
       note: z.string(),
@@ -218,6 +235,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "delete_job_note",
     "Delete a note from a job. Maps to DELETE /jobs/{id}/notes/{note_id}.",
+    "admin",
     { job_id: z.string(), note_id: z.string() },
     async ({ job_id, note_id }) => client.delete(`/jobs/${job_id}/notes/${note_id}`),
   );
@@ -226,6 +244,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "create_job_link",
     "Attach an external URL/resource link to a job. Maps to POST /jobs/{id}/links.",
+    "office-ops",
     {
       job_id: z.string(),
       url: z.string(),
@@ -239,6 +258,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "lock_job",
     "Lock a single job to prevent further edits (e.g. after invoicing). Maps to POST /jobs/{id}/lock.",
+    "admin",
     { job_id: z.string() },
     async ({ job_id }) => client.post(`/jobs/${job_id}/lock`),
   );
@@ -247,6 +267,7 @@ export function registerJobTools(server: McpServer, client: HousecallProClient):
     server,
     "lock_jobs",
     "Lock multiple jobs in a single call. Maps to POST /jobs/lock.",
+    "admin",
     { job_ids: z.array(z.string()) },
     async ({ job_ids }) => client.post("/jobs/lock", { job_ids }),
   );

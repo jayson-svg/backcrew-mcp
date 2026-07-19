@@ -8,6 +8,7 @@ export function registerMaterialTools(server: McpServer, client: HousecallProCli
     server,
     "list_materials",
     "List price book materials, optionally filtered by category. Maps to GET /materials.",
+    "readonly-owner",
     {
       category_id: z.string().optional(),
       q: z.string().optional(),
@@ -21,6 +22,7 @@ export function registerMaterialTools(server: McpServer, client: HousecallProCli
     server,
     "create_material",
     "Create a new material in the price book. Maps to POST /materials.",
+    "office-ops",
     {
       name: z.string(),
       category_id: z.string().optional(),
@@ -36,6 +38,7 @@ export function registerMaterialTools(server: McpServer, client: HousecallProCli
     server,
     "update_material",
     "Update an existing material. Maps to PUT /materials/{id}.",
+    "office-ops",
     {
       material_id: z.string(),
       name: z.string().optional(),
@@ -52,6 +55,7 @@ export function registerMaterialTools(server: McpServer, client: HousecallProCli
     server,
     "delete_material",
     "Delete a material from the price book. Maps to DELETE /materials/{id}.",
+    "admin",
     { material_id: z.string() },
     async ({ material_id }) => client.delete(`/materials/${material_id}`),
   );
@@ -60,6 +64,7 @@ export function registerMaterialTools(server: McpServer, client: HousecallProCli
     server,
     "list_material_categories",
     "List the price book's material category hierarchy. Maps to GET /material_categories.",
+    "readonly-owner",
     {},
     async () => client.get("/material_categories"),
   );
@@ -68,6 +73,7 @@ export function registerMaterialTools(server: McpServer, client: HousecallProCli
     server,
     "list_price_book_services",
     "List billable services configured in the price book. Maps to GET /price_book_services.",
+    "readonly-owner",
     {
       category_id: z.string().optional(),
       page: z.number().int().min(1).optional(),
@@ -80,6 +86,7 @@ export function registerMaterialTools(server: McpServer, client: HousecallProCli
     server,
     "list_price_forms",
     "List price book form templates used to build estimates and invoices. Maps to GET /price_forms.",
+    "readonly-owner",
     {},
     async () => client.get("/price_forms"),
   );
