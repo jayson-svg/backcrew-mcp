@@ -1,77 +1,85 @@
 # BackCrew Housecall Pro MCP Server
 
-An open-source [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for [Housecall Pro](https://www.housecallpro.com/), the field service management (FSM) platform used by a huge share of pest control, HVAC, plumbing, and lawn care operators. Point Claude, ChatGPT, Cursor, or any other MCP-compatible client at your Housecall Pro account and manage customers, jobs, estimates, invoices, and more using plain language instead of clicking through the HCP web app.
+This project lets you talk to your [Housecall Pro](https://www.housecallpro.com/) account in plain English through an AI assistant like Claude — instead of clicking around the Housecall Pro website, you can just ask for what you need.
 
-Built by **[BackCrew](#built-by-backcrew)** as the first entry in a series of open MCP servers for the CRMs and FSM platforms that run the pest control industry.
+Built by **[BackCrew](#built-by-backcrew)** — the first in a series of free tools like this for the software pest control companies use every day.
 
-> New to MCP? Jump to [What is an MCP server, and why does a CRM need one?](#what-is-an-mcp-server-and-why-does-a-crm-need-one)
+> Not a developer? That's fine. Read the next section first — it explains everything in plain language, including what all the technical terms mean.
 
 ---
 
 ## Contents
 
-- [What is an MCP server, and why does a CRM need one?](#what-is-an-mcp-server-and-why-does-a-crm-need-one)
-- [What this server does](#what-this-server-does)
-- [Tool reference](#tool-reference)
-- [Setup](#setup)
-- [Connecting it to an MCP client](#connecting-it-to-an-mcp-client)
-- [Usage examples](#usage-examples)
-- [Project layout](#project-layout)
-- [Notes on the Housecall Pro API](#notes-on-the-housecall-pro-api)
-- [Roadmap](#roadmap)
+- [What does this actually do?](#what-does-this-actually-do)
+- [Some words you'll see, explained](#some-words-youll-see-explained)
+- [What this tool can do in Housecall Pro](#what-this-tool-can-do-in-housecall-pro)
+- [How to set it up](#how-to-set-it-up)
+- [Connecting it to Claude](#connecting-it-to-claude)
+- [Things you can try asking](#things-you-can-try-asking)
+- [For developers](#for-developers)
+- [What's next](#whats-next)
 - [Built by BackCrew](#built-by-backcrew)
 - [License](#license)
 
-## What is an MCP server, and why does a CRM need one?
+## What does this actually do?
 
-The Model Context Protocol is an open standard for connecting an LLM to external tools and data. An MCP **server** exposes a set of typed "tools" (think: functions with a name, a description, and a schema for their arguments); an MCP **client** — Claude Desktop, Claude Code, ChatGPT, Cursor, etc. — reads that tool list and lets the model call them mid-conversation.
+Normally, if you want to look up a customer, schedule a job, or check an unpaid invoice in Housecall Pro, you open the Housecall Pro website or app and click through it yourself.
 
-Concretely, that means once this server is running, you can ask your AI assistant things like:
+This tool gives an AI assistant (like Claude) permission to do that clicking for you — but instead of clicking, you just type or say what you want in plain English, like:
 
-> "Find the customer named Dana Ruiz and pull up any jobs scheduled this week."
+> "Find the customer named Dana Ruiz and show me any jobs scheduled for her this week."
 >
-> "Create a follow-up job for the termite inspection at 42 Birch Ave, same address as the invoice we just closed."
+> "Schedule a follow-up job at 42 Birch Ave for next Tuesday morning."
 >
 > "Which invoices are still unpaid from last month?"
 
-...and it will call the right combination of `list_customers`, `get_job`, `create_job`, `list_invoices`, etc. behind the scenes, instead of you tabbing over to the HCP dashboard and clicking through filters by hand.
+The AI reads your request, figures out which action in Housecall Pro matches it, and does it — pulling up the customer, creating the job, checking the invoices — and gives you the answer back in plain English too.
 
-For a CRM/FSM specifically, this matters because that data — customers, addresses, service history, schedules, invoices — is exactly the context an AI assistant needs to be useful for the day-to-day of running a service business. A generic chatbot can't see any of it. An MCP server is the bridge.
+This only works with Housecall Pro. It doesn't connect to any other software, and it can't do anything in your Housecall Pro account beyond what you ask it to.
 
-## What this server does
+## Some words you'll see, explained
 
-This is a single Node/TypeScript MCP server (stdio transport) that wraps the [Housecall Pro Public API](https://docs.housecallpro.com), organized into one tool per API operation, grouped internally by domain:
+You don't need to know how any of this works to use it, but you'll see these words come up, so here's what they mean:
 
-| Domain | Covers |
+- **API** — short for "Application Programming Interface." Think of it as a locked door into Housecall Pro's data that only software (not a person clicking a mouse) can open. This project is one of the "keys" that opens that door, so an AI can read and update your data directly instead of needing a screen to click on.
+- **MCP** — short for "Model Context Protocol." This is the standard way an AI assistant like Claude is told "here are the specific actions you're allowed to take, and here's how to take them." This project speaks that standard, which is why it can plug into Claude (and similar AI tools) without any custom work.
+- **Server** — in this context, just means "a small program that sits between Claude and Housecall Pro, translating requests back and forth." You run it once and leave it running in the background; you never interact with it directly.
+- **Repo** (short for "repository") — the folder of code for this whole project. When people say "clone the repo," they mean "download a copy of this project onto your computer."
+- **Token** / **API key** — a long, private password-like code that proves to Housecall Pro that a request is really coming from you and your account, not a stranger. You'll generate one from inside your own Housecall Pro account (steps below) and never share it with anyone.
+- **Terminal** — a plain-text window on your computer where you type commands instead of clicking buttons. Setup for this project involves a handful of terminal commands, listed step-by-step below.
+
+## What this tool can do in Housecall Pro
+
+It can work with everything below. "Tool" here just means one specific action the AI is allowed to take — like "look up a customer" or "create a job."
+
+| What it covers | Examples of what it can do |
 | --- | --- |
-| Customers | Search/list, get, create, update, service addresses |
-| Jobs | Full lifecycle — create, schedule, dispatch, line items, materials, notes, tags, attachments, links, locking |
-| Job Appointments | Create, reschedule, cancel, confirm |
-| Estimates | List, get, create, option notes |
-| Invoices | List, get, generate from a job, send, void |
-| Employees | List and look up field techs / office admins |
-| Leads | List, get, create, update, notes, lead sources |
-| Materials & Price Book | Materials, categories, price book services, price forms |
-| Company & Scheduling | Company info, technician schedule, calendar events |
-| Tags | List, create, update, delete |
-| Webhooks | List, create, update, delete event subscriptions |
+| Customers | Look up, search, add, and update customer records and their addresses |
+| Jobs | Create jobs, schedule them, assign a technician, add line items and materials, add notes, attach files |
+| Appointments | Create, reschedule, cancel, and confirm appointment times |
+| Estimates | Look up and create estimates |
+| Invoices | Look up invoices, generate one from a job, send it, or void it |
+| Employees | Look up your technicians and office staff |
+| Leads | Track and update leads, and see where they came from |
+| Materials & pricing | Look up your price book, materials, and services |
+| Company info & schedule | See your company details, technician schedules, and calendar |
+| Tags | Add, edit, and remove tags |
+| Webhooks | Set up notifications for events in your account (technical — see [For developers](#for-developers)) |
 
-74 tools in total. Every tool is a thin, typed wrapper around one Housecall Pro API endpoint — see [Tool reference](#tool-reference) for how to inspect the full list, and [src/tools/](src/tools) for the source.
+That's 74 individual actions in total, covering the day-to-day of running jobs through Housecall Pro.
 
-**You don't need a Housecall Pro account to read the code, build it, or see the full tool list.** The server starts and responds to `tools/list` with zero configuration — it only asks for `HOUSECALL_PRO_API_KEY` once a tool actually tries to call the live API. That's on purpose: this repo is meant to be readable and demoable as a reference implementation, not just a working plugin for people who already have an HCP account.
+**You don't need a Housecall Pro account just to look at this project or try it out.** It only asks you for your Housecall Pro login information the moment it actually needs to fetch or change real data.
 
-## Tool reference
+## How to set it up
 
-The fastest way to see exact input/output schemas is to run the server and call `tools/list` from any MCP client — every tool's description includes the HTTP method and path it maps to (e.g. `Maps to GET /jobs/{id}/line_items.`). If you'd rather read source, each domain lives in its own file under [`src/tools/`](src/tools), and the request/response shapes are defined right next to the API call.
+You'll need two things first:
 
-## Setup
+- A computer with [Node.js](https://nodejs.org) installed (this is free software that lets your computer run this project — if you're not sure whether you have it, the first command below will tell you)
+- A Housecall Pro account on the MAX or XL plan (only needed once you're ready to connect to your *real* account — not needed to download and look at the project)
 
-### Prerequisites
+### Step 1: Download the project
 
-- Node.js 18+
-- A Housecall Pro account on the MAX or XL plan (only required to call the *live* API — not to build or explore this repo)
-
-### Install
+Open a terminal and type:
 
 ```bash
 git clone https://github.com/jayson-svg/backcrew-mcp.git
@@ -80,37 +88,39 @@ npm install
 npm run build
 ```
 
-### Get a Housecall Pro API key
+Each line does one thing: the first downloads the project, the second moves into its folder, the third installs what it needs to run, and the fourth gets it ready to use.
 
-Housecall Pro authenticates API requests with an API key (or OAuth 2.0, for verified integration partners — most people should use the API key).
+### Step 2: Get your Housecall Pro key
+
+This is the "password" mentioned above (a token) that lets this tool act on your behalf.
 
 1. Log into your Housecall Pro account
 2. Go to **App Store → API Key Management → Generate**
-3. Copy the generated key
+3. Copy the key it gives you — you'll paste it in the next step
 
-Full details: [Housecall Pro API authentication docs](https://docs.housecallpro.com).
+Housecall Pro's own instructions for this step are here: [Housecall Pro API docs](https://docs.housecallpro.com).
 
-### Configure environment variables
+### Step 3: Save your key
+
+Back in the terminal, in the project folder, type:
 
 ```bash
 cp .env.example .env
 ```
 
-Then edit `.env`:
+This makes a new file called `.env` for storing your key. Open that file in any text editor and paste your key in like this:
 
 ```bash
-HOUSECALL_PRO_API_KEY=your_key_here
-
-# Optional — only needed for multi-location accounts scoping requests
-# to one location:
-HOUSECALL_PRO_COMPANY_ID=
+HOUSECALL_PRO_API_KEY=paste_your_key_here
 ```
 
-## Connecting it to an MCP client
+Save the file. Keep this file private — anyone with your key can access your Housecall Pro data.
+
+## Connecting it to Claude
 
 ### Claude Desktop / Claude Code
 
-Add this to your MCP client's config (for Claude Desktop, `claude_desktop_config.json`):
+Open Claude's settings file (for Claude Desktop, this is `claude_desktop_config.json`) and add this:
 
 ```json
 {
@@ -126,13 +136,15 @@ Add this to your MCP client's config (for Claude Desktop, `claude_desktop_config
 }
 ```
 
-Restart the client and you should see the Housecall Pro tools show up alongside any others you have configured.
+Replace `/absolute/path/to/backcrew-mcp` with wherever you downloaded the project on your computer.
 
-Any other MCP-compatible client (Cursor, Windsurf, custom agents built on the [MCP SDK](https://modelcontextprotocol.io), etc.) works the same way — this server speaks standard stdio MCP, so there's nothing HCP- or Claude-specific about how you wire it in.
+Restart Claude. You should now see Housecall Pro show up as something Claude can use.
 
-## Usage examples
+This also works with other AI tools that support MCP (Cursor, Windsurf, and others) — the setup step is basically the same for all of them.
 
-Once connected, you can ask your assistant things like:
+## Things you can try asking
+
+Once it's connected, here are some things you could say to Claude:
 
 - "Show me all customers created in the last 30 days"
 - "Set up a new account for Maria Alvarez at 918 Sycamore Court, Round Rock TX, and tag her as a referral from Dave"
@@ -141,7 +153,15 @@ Once connected, you can ask your assistant things like:
 - "List every unpaid invoice for this customer"
 - "Tag that job as 'termite' and add a note that the crawl space is locked — call ahead"
 
-## Project layout
+## For developers
+
+Everything below this point assumes a coding background.
+
+### Tool reference
+
+Run the server and call `tools/list` from any MCP client to see exact input/output schemas — every tool's description includes the HTTP method and path it maps to (e.g. `Maps to GET /jobs/{id}/line_items.`). Each domain lives in its own file under [`src/tools/`](src/tools), and the request/response shapes are defined right next to the API call.
+
+### Project layout
 
 ```
 src/
@@ -165,7 +185,7 @@ src/
 
 Each `tools/*.ts` file is self-contained: it defines its own Zod schemas and registers its own tools against the shared `HousecallProClient`. Adding a new tool means adding one `registerJsonTool(...)` call in the relevant file — no other file needs to change.
 
-## Notes on the Housecall Pro API
+### Notes on the Housecall Pro API
 
 - Base URL: `https://api.housecallpro.com`
 - Auth header: `Authorization: Token <api_key>` (API key) or `Authorization: Bearer <token>` (OAuth 2.0, integration partners only)
@@ -174,19 +194,19 @@ Each `tools/*.ts` file is self-contained: it defines its own Zod schemas and reg
 
 This server was built by reading Housecall Pro's public API documentation directly — not by reverse-engineering another project's code. If you spot a field or endpoint that's drifted from what HCP actually returns, please open an issue or PR; the public docs are the source of truth.
 
-## Roadmap
+## What's next
 
-This is the first of a planned series of MCP servers, one per major pest control CRM/FSM used in the US and UK. See [ROADMAP.md](ROADMAP.md) for what's next and for notes on the pattern used here, so it's easy to replicate for the next platform.
+This is the first of a planned series of tools like this, one per major piece of software pest control companies in the US and UK use to run their business. See [ROADMAP.md](ROADMAP.md) for what's coming next.
 
 ## Built by BackCrew
 
-This repo is free, open source, and meant to be genuinely useful on its own — clone it, read it, run it, fork it for your own stack.
+This project is free and open for anyone to use, copy, or build on — that's the whole point.
 
-It's also a demo of the kind of work **BackCrew** does: we build integrations, automations, and AI tooling for pest control and field service businesses. If you'd rather not stand this up and maintain it yourself — or you want it extended (custom tools, a hosted version, wired into your own internal systems, another CRM entirely) — that's a done-for-you engagement we take on.
+It's also a sample of the kind of work **BackCrew** does: we build tools, automations, and AI setups like this one for pest control and field service businesses. If you like what this does but don't want to set it up and maintain it yourself, or you want something built specifically for how your business runs, that's exactly the kind of project we take on.
 
-**Want this done for you?** Reach out: **[jayson@backcrew.co](mailto:jayson@backcrew.co)**
+**Want this set up for you?** Reach out: **[jayson@backcrew.co](mailto:jayson@backcrew.co)**
 
-No pressure either way — the code above works standalone.
+No pressure either way — everything above works on its own, for free.
 
 ## License
 
