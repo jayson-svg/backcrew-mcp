@@ -1,12 +1,12 @@
 # BackCrew Housecall Pro MCP Server
 
-Think of this project as an employee badge, not a master key.
+Think of this like a brand-new employee on their first day, not a business partner.
 
-It lets you connect an AI assistant like Claude to your [Housecall Pro](https://www.housecallpro.com/) account, so you can ask for things in plain English — "find this customer," "what's on the schedule Tuesday," "is this invoice paid" — instead of clicking through the Housecall Pro website yourself. But like a real employee badge, it only opens the specific doors you hand it a key for. Out of the box, every door is locked to "look, don't touch." You choose if and when to hand it keys to anything more.
+A new hire only does the exact tasks you've shown them — nothing more — until you decide they're ready for more responsibility. That's exactly how this works: it connects an AI assistant like Claude to your [Housecall Pro](https://www.housecallpro.com/) account, so you can ask for things in plain English — "find this customer," "what's on the schedule Tuesday," "is this invoice paid" — instead of clicking through the Housecall Pro website yourself. But out of the box, it can only look things up. Nothing else is switched on until you decide to switch it on.
 
 Built by **[BackCrew](#built-by-backcrew)** — the first in a series of free tools like this for the software pest control companies use every day.
 
-> Not a developer? That's fine. Everything up through "Testing it safely" is written for you, no coding background needed.
+> Not a developer? That's fine. Everything up through "Testing it safely" is written for you — no coding background needed, and no computer jargon without an explanation first.
 
 ---
 
@@ -28,17 +28,17 @@ Built by **[BackCrew](#built-by-backcrew)** — the first in a series of free to
 
 ## What this actually does
 
-To be precise about what this is, because it's easy to overstate: this is **not** an all-knowing office assistant that understands your business and handles things for you. It's a specific, listed set of actions — "look up a customer," "schedule a job," "send an invoice" — that an AI assistant is allowed to trigger when you ask for them in plain English. The AI doesn't have judgment about your business; it matches what you ask for to the closest action on its list and does exactly that, nothing more.
+Let's be upfront about what this is, because it's easy to oversell: it's **not** some all-knowing assistant that understands your business and runs things for you. It's a specific, named list of actions — "look up a customer," "schedule a job," "send an invoice" — that an AI assistant is allowed to trigger when you ask in plain English. It doesn't have judgment about your business. It just matches what you ask for to the closest thing on its list and does exactly that. Nothing more.
 
-That's still genuinely useful. Instead of this:
+That's still genuinely useful, though. Instead of this:
 
 > *Open Housecall Pro → click Customers → search "Ruiz" → click into her profile → click Jobs tab → scroll to find this week...*
 
-You can just say:
+You just say:
 
 > "Find the customer named Dana Ruiz and show me any jobs scheduled for her this week."
 
-And the assistant does the clicking for you, using the same actions you'd take yourself — just faster, and in plain English.
+And it does the clicking for you — same actions you'd take yourself, just faster, and in plain English.
 
 ## Some words you'll see, explained
 
@@ -46,24 +46,24 @@ And the assistant does the clicking for you, using the same actions you'd take y
 - **MCP** — short for "Model Context Protocol." The standard way an AI assistant like Claude is told "here's exactly what you're allowed to do, and how to do it." This project speaks that standard, which is why it plugs into Claude (and similar tools) with no custom setup.
 - **Server** — a small program that sits between Claude and Housecall Pro, translating requests back and forth. You start it once and leave it running; you never interact with it directly.
 - **Repo** (short for "repository") — the folder of code for this whole project. "Clone the repo" just means "download a copy of this project."
-- **Token** / **API key** — a long, private password-like code that proves a request is really coming from you. You generate it from your own Housecall Pro account (steps below) and never share it.
-- **Terminal** — a plain-text window where you type commands instead of clicking buttons. Setup involves a few terminal commands, listed step-by-step below.
+- **Token** / **API key** — a long, private password-like code that proves a request is really coming from you. You'll generate one from your own Housecall Pro account (steps below) and never share it.
+- **Terminal** — a plain-text window on your computer where you type commands instead of clicking buttons. We walk you through this step by step — you don't need to have used one before.
 - **Tool** — one specific action the AI is allowed to take, like "look up a customer" or "send an invoice." Each one is listed and named individually — there's no hidden catch-all action.
 
 ## How this keeps you safe by default
 
-The badge metaphor from the top is the real architecture, not just a nice way of putting it:
+The "new hire" comparison up top isn't just a nice way of putting it — it's the actual design:
 
-- **Out of the box, this server can only look things up.** It ships in **read-only mode** — nothing it does can create, change, delete, or send anything in your Housecall Pro account, because those actions aren't even switched on. There's no way to accidentally trigger a write action in the default setup, because the server doesn't expose them to the AI at all.
-- **When you're ready for more, you choose a badge level, not an all-or-nothing switch.** Turning on write access (`HCP_MCP_MODE=read_write` — see [setup](#how-to-set-it-up)) still requires picking a **profile** that caps what's allowed:
-  - `readonly-owner` — same as the default. Look-ups only.
-  - `office-ops` — everyday front-desk work: book a job, update a customer, send an invoice. **No deleting, no voiding, no locking, no webhook/integration setup** — those stay off even in this mode.
+- **Out of the box, this thing can only look things up.** It ships in **read-only mode** — nothing it does can create, change, delete, or send anything in your Housecall Pro account, because those actions aren't even switched on yet. There's no way to accidentally trigger a write action in the default setup, because the server doesn't even hand those tools to the AI.
+- **When you're ready for more, you pick a responsibility level — not an all-or-nothing switch.** Turning on write access (`HCP_MCP_MODE=read_write` — see [setup](#how-to-set-it-up)) still means picking a **profile** that caps what's allowed:
+  - `readonly-owner` — same as the default. Look-ups only. Day-one new hire.
+  - `office-ops` — everyday front-desk work: book a job, update a customer, send an invoice. **No deleting, no voiding, no locking, no webhook/integration setup** — those stay off even here.
   - `admin` — everything, including deletes, voids, locking jobs, and technical integration settings (webhooks). This is the only level where anything hard-to-reverse is possible.
-- **A typo can't accidentally open more doors than intended.** If the profile setting is ever misspelled or invalid, the server falls back to the safest option (read-only) rather than the most permissive one.
+- **A typo can't accidentally hand out more trust than you meant to.** If the profile setting is ever misspelled or invalid, it falls back to the safest option (read-only) instead of the most permissive one.
 
 ## What it can look up (always safe)
 
-These actions only read data — nothing here can change a record, send anything to a customer, or cost you anything to run. This is what's available in the default setup, with no extra steps:
+These only read data — nothing here can change a record, send anything to a customer, or cost you anything to run. This is what's available with zero extra setup:
 
 | What it covers | Examples of what it can look up |
 | --- | --- |
@@ -82,7 +82,7 @@ These actions only read data — nothing here can change a record, send anything
 
 ## ⚠️ What it can change (off by default)
 
-Everything below this line can create, edit, send, or delete something real in your Housecall Pro account. **None of it is available until you deliberately turn it on** (see [How this keeps you safe by default](#how-this-keeps-you-safe-by-default)) — this section exists so you know exactly what you'd be turning on, not because it's active right now.
+Everything below this line can create, edit, send, or delete something real in your Housecall Pro account. **None of it is available until you deliberately turn it on** (see [How this keeps you safe by default](#how-this-keeps-you-safe-by-default)) — this section is here so you know exactly what you'd be turning on, not because any of it is active right now.
 
 **`office-ops` level** (everyday front-desk actions):
 
@@ -107,63 +107,83 @@ Everything below this line can create, edit, send, or delete something real in y
 
 ## How to set it up
 
-You'll need:
+Do these three steps in order. Each one gathers everything you need before you move to the next — you won't have to jump back and forth.
 
-- A computer with [Node.js](https://nodejs.org) installed (free software this project runs on)
-- A Housecall Pro account on the MAX or XL plan (only needed once you're ready to connect to your *real* account — not needed to download and look at the project)
+### Step 1: Make a folder for this on your computer
 
-### Step 1: Download the project
+Before touching anything technical, just pick a spot and create an empty folder.
 
-Open a terminal and type:
+1. Open **Finder** (Mac) or **File Explorer** (Windows)
+2. Go to your **Desktop** or **Documents** — anywhere easy to find again
+3. Create a new folder and name it something like `backcrew-housecall-pro`
 
-```bash
-git clone https://github.com/jayson-svg/backcrew-mcp.git
-cd backcrew-mcp
-npm install
-npm run build
-```
+That's it. You now know exactly where this project is going to live. Keep this Finder/Explorer window handy — you'll need to find this folder again in Step 3.
 
 ### Step 2: Get your Housecall Pro key
 
+Do this next, entirely inside Housecall Pro — no terminal yet.
+
 1. Log into your Housecall Pro account
-2. Go to **App Store → API Key Management → Generate**
-3. Copy the key it gives you
+2. Click **App Store** in the left-hand menu
+3. Click **API Key Management**
+4. Click **Generate**
+5. Copy the key it gives you — paste it somewhere temporary (a Notes app, a blank email draft) so you don't lose it before Step 3
 
-Housecall Pro's own instructions: [Housecall Pro API docs](https://docs.housecallpro.com).
+Housecall Pro's own instructions, if you want a second reference: [Housecall Pro API docs](https://docs.housecallpro.com).
 
-### Step 3: Save your key and choose your safety level
+You now have everything Housecall Pro needs to give you. Time to move to the terminal.
 
-```bash
-cp .env.example .env
-```
+### Step 3: Install it
 
-Open the new `.env` file in any text editor:
+This is one continuous set of steps — do them in order, in the same terminal window.
 
-```bash
-HOUSECALL_PRO_API_KEY=paste_your_key_here
+1. **Open a terminal.** On a Mac, press `Cmd + Space`, type "Terminal," and press Enter. On Windows, search for "Command Prompt" or "PowerShell" in the Start menu.
+2. **Move into the folder you made in Step 1.** Type `cd ` (with a space after it), then drag your `backcrew-housecall-pro` folder from Finder/Explorer straight into the terminal window — it'll fill in the full path for you — then press Enter.
+3. **Download the project into that folder.** Paste this exactly and press Enter:
+   ```bash
+   git clone https://github.com/jayson-svg/backcrew-mcp.git .
+   ```
+   (The period at the end matters — it tells it to download into the folder you're already in, instead of making a new one. If your computer asks to install "command line developer tools" the first time you use `git`, say yes — that's normal on a Mac that's never used git before.)
+4. **Install what the project needs to run.** Paste and press Enter:
+   ```bash
+   npm install
+   ```
+5. **Get it ready to use.** Paste and press Enter:
+   ```bash
+   npm run build
+   ```
+6. **Get the folder's exact location — you'll need this in Step 4.** Paste and press Enter:
+   ```bash
+   pwd
+   ```
+   This prints out something like `/Users/yourname/Desktop/backcrew-housecall-pro`. Copy that whole line — you'll paste it into Claude's settings next.
+7. **Create your settings file.** Paste and press Enter:
+   ```bash
+   cp .env.example .env
+   ```
+8. **Open that new file in a text editor.** On a Mac: type `open -e .env` and press Enter, and it'll open in TextEdit. On Windows: type `notepad .env` and press Enter.
+9. **Paste in the key you copied in Step 2.** Find the line that says `HOUSECALL_PRO_API_KEY=` and paste your key right after the `=`, no spaces. Leave the other two lines (`HCP_MCP_MODE` and `HCP_MCP_PROFILE`) exactly as they are for now — more on those in [Testing it safely](#testing-it-safely).
+10. **Save the file and close it.** (`Cmd+S` / `Ctrl+S`, then close the window.)
 
-# Leave these two exactly as they are until you've read
-# "Testing it safely" below and are ready for more than look-ups.
-HCP_MCP_MODE=read_only
-HCP_MCP_PROFILE=readonly-owner
-```
-
-Save the file. **Keep it private** — anyone with your key can access your Housecall Pro data.
+That's the whole install. Keep that `pwd` output from step 6 handy — the next section uses it.
 
 ## Connecting it to Claude
 
+This step comes last on purpose — it needs the exact folder location from Step 3, and now you have it.
+
 ### Claude Desktop / Claude Code
 
-Open Claude's settings file (for Claude Desktop, this is `claude_desktop_config.json`) and add:
+1. Open Claude's settings file. For Claude Desktop, this is `claude_desktop_config.json` — Claude's own settings menu will show you where to find it.
+2. Add this, replacing `PASTE_YOUR_PWD_OUTPUT_HERE` with what `pwd` printed in Step 3.6, and `paste_your_key_here` with your Housecall Pro key again:
 
 ```json
 {
   "mcpServers": {
     "housecall-pro": {
       "command": "node",
-      "args": ["/absolute/path/to/backcrew-mcp/dist/index.js"],
+      "args": ["PASTE_YOUR_PWD_OUTPUT_HERE/dist/index.js"],
       "env": {
-        "HOUSECALL_PRO_API_KEY": "your_key_here",
+        "HOUSECALL_PRO_API_KEY": "paste_your_key_here",
         "HCP_MCP_MODE": "read_only",
         "HCP_MCP_PROFILE": "readonly-owner"
       }
@@ -172,9 +192,9 @@ Open Claude's settings file (for Claude Desktop, this is `claude_desktop_config.
 }
 ```
 
-Replace `/absolute/path/to/backcrew-mcp` with wherever you downloaded the project.
+3. Save the file and **restart Claude** completely (quit it, don't just close the window).
 
-Restart Claude. You should see Housecall Pro show up as something Claude can use — with only the look-up actions available, by default.
+You should now see Housecall Pro show up as something Claude can use — with only the look-up actions available, by default. Nothing more to do — no need to go back to Housecall Pro or the terminal.
 
 This also works with other MCP-compatible AI tools (Cursor, Windsurf, and others) — the setup step is basically the same.
 
@@ -196,13 +216,13 @@ If you later turn on `office-ops`:
 
 ## Testing it safely
 
-If and when you decide to turn on write access, a few habits go a long way:
+If you do decide to turn on write access, a few habits save you a headache later:
 
-1. **Start in read-only mode and stay there for a while.** Get a feel for how the AI interprets your requests before you ever let it change anything.
-2. **When you do turn on `office-ops`, test on a clearly fake customer first.** Create a test customer named something obvious like "ZZZ Test Customer — Do Not Use" and try your first few write actions on that record, not a real one.
-3. **Never go straight to `admin` mode.** Deletes, voids, and locks are hard or impossible to undo. `office-ops` covers real day-to-day work without exposing any of that.
-4. **Never share your API key** — in chat, in a screenshot, in a support ticket, anywhere. Treat it like a password, because it functions like one.
-5. **If something looks wrong, switch back to `HCP_MCP_MODE=read_only` immediately.** That alone guarantees nothing further can be changed, regardless of what profile is set.
+1. **Start in read-only mode and just live with it for a while.** Get a feel for how the AI reads your requests before you ever let it change anything.
+2. **When you do turn on `office-ops`, test on a clearly fake customer first.** Make a test customer named something obvious like "ZZZ Test Customer — Do Not Use" and try your first few write actions on that record, not a real one.
+3. **Don't jump straight to `admin` mode.** Deletes, voids, and locks are hard or impossible to undo. `office-ops` covers real day-to-day work without touching any of that.
+4. **Never share your API key** — not in chat, not in a screenshot, not in a support ticket. Treat it like a password, because it functions like one.
+5. **If anything looks off, flip back to `HCP_MCP_MODE=read_only` immediately.** That alone guarantees nothing further can change, no matter what the profile is set to.
 
 ## For developers
 
