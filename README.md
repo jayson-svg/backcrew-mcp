@@ -294,6 +294,10 @@ It's also a sample of the kind of work **BackCrew** does: we build tools, automa
 
 No pressure either way — everything above works on its own, for free.
 
+This is one of several MCP connectors BackCrew builds — same idea, different software. We've also got ones for QuickBooks (accounting), ServiceM8, and FieldRoutes, among others. Full list and what's live right now: see [ROADMAP.md](ROADMAP.md).
+
+**Beyond this repo:** once a business gets comfortable with an AI assistant reading its data, there's often more it wants to do with it — catching missed calls faster, processing invoices and paperwork automatically, following up on quotes without someone having to remember, reactivating customers who've gone quiet, or pulling reports without digging through the software. That's a separate, scoped conversation, not part of this free, open-source repo — same contact as above if it's something you want to explore.
+
 ## License
 
 [MIT](LICENSE)
