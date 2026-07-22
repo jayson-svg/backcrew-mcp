@@ -41,7 +41,7 @@ Each server in this series should follow the same shape so they stay easy to jum
 
 | Platform | Status |
 | --- | --- |
-| Housecall Pro | ✅ Shipped: [backcrew-mcp](https://github.com/jayson-svg/backcrew-mcp) (74 tools, read-only default + tiered profiles) |
+| Housecall Pro | ✅ Shipped: [backcrew-mcp-housecall-pro](https://github.com/jayson-svg/backcrew-mcp-housecall-pro) (74 tools, read-only default + tiered profiles) |
 | GorillaDesk | ✅ Shipped: [backcrew-mcp-gorilladesk](https://github.com/jayson-svg/backcrew-mcp-gorilladesk) (9 tools, honestly scoped) |
 | FieldRoutes | 🔨 In progress (CRM #3): built with the tiered-profile architecture from the start |
 | Briostack | Not started: public spec confirmed, strong candidate for CRM #4 |

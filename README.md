@@ -157,7 +157,7 @@ This is one continuous set of steps: do them in order, in the same terminal wind
 2. **Move into the folder you made in Step 1.** Type `cd ` (with a space after it), then drag your `backcrew-housecall-pro` folder from Finder/Explorer straight into the terminal window (it'll fill in the full path for you), then press Enter.
 3. **Download the project into that folder.** Paste this exactly and press Enter:
    ```bash
-   git clone https://github.com/jayson-svg/backcrew-mcp.git .
+   git clone https://github.com/jayson-svg/backcrew-mcp-housecall-pro.git .
    ```
    (The period at the end matters: it tells it to download into the folder you're already in, instead of making a new one. If your computer asks to install "command line developer tools" the first time you use `git`, say yes; that's normal on a Mac that's never used git before.)
 4. **Install what the project needs to run.** Paste and press Enter:
