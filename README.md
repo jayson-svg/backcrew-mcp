@@ -46,7 +46,7 @@ And it does the clicking for you — same actions you'd take yourself, just fast
 Software platforms are increasingly shipping their own built-in AI features. Worth knowing why you might still reach for this instead:
 
 - **No plan-tier gates.** Native AI features are often locked to a platform's most expensive plan. This project just needs API access, which is usually available on lower tiers too.
-- **Cross-platform, not walled off.** A platform's own AI only sees that platform's own data — it has no reason to work fluently with your accounting software, another CRM, or your email, since those are somebody else's product. An MCP-connected assistant can have multiple servers attached at once (this one plus, say, a QuickBooks server), so it can work across your whole stack in one conversation.
+- **Cross-platform, not walled off.** A platform's own AI only sees that platform's own data — it has no reason to work fluently with your accounting software, another CRM, or your email, since those are somebody else's product. An MCP-connected assistant can have multiple servers attached at once (this one plus another BackCrew server covering a different part of your business), so it can work across your whole stack in one conversation.
 - **Your choice of AI, not theirs.** You keep using whichever assistant you already trust — Claude, ChatGPT, whatever — instead of learning a new vendor-specific AI interface.
 
 ## Some words you'll see, explained
