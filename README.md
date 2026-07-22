@@ -13,6 +13,7 @@ Built by **[BackCrew](#built-by-backcrew)** — the first in a series of free to
 ## Contents
 
 - [What this actually does](#what-this-actually-does)
+- [Why use an independent MCP server instead of the platform's own AI?](#why-use-an-independent-mcp-server-instead-of-the-platforms-own-ai)
 - [Some words you'll see, explained](#some-words-youll-see-explained)
 - [How this keeps you safe by default](#how-this-keeps-you-safe-by-default)
 - [What it can look up (always safe)](#what-it-can-look-up-always-safe)
@@ -39,6 +40,14 @@ You just say:
 > "Find the customer named Dana Ruiz and show me any jobs scheduled for her this week."
 
 And it does the clicking for you — same actions you'd take yourself, just faster, and in plain English.
+
+## Why use an independent MCP server instead of the platform's own AI?
+
+Software platforms are increasingly shipping their own built-in AI features. Worth knowing why you might still reach for this instead:
+
+- **No plan-tier gates.** Native AI features are often locked to a platform's most expensive plan. This project just needs API access, which is usually available on lower tiers too.
+- **Cross-platform, not walled off.** A platform's own AI only sees that platform's own data — it has no reason to work fluently with your accounting software, another CRM, or your email, since those are somebody else's product. An MCP-connected assistant can have multiple servers attached at once (this one plus, say, a QuickBooks server), so it can work across your whole stack in one conversation.
+- **Your choice of AI, not theirs.** You keep using whichever assistant you already trust — Claude, ChatGPT, whatever — instead of learning a new vendor-specific AI interface.
 
 ## Some words you'll see, explained
 
